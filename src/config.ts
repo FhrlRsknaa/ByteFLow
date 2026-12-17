@@ -12,9 +12,10 @@ export const BYTEFLOW_CONFIG = {
   appName: 'ByteFlow',
   version: 'v1.3.2',
   minAndroid: 'Android 6.0+',
-  apkFileName: 'ByteFlow-v1.3.2.apk',
-  // File APK resmi tersimpan di public/downloads/ByteFlow-v1.3.2.apk
-  apkUrl: '/downloads/ByteFlow-v1.3.2.apk',
+  apkFileName: 'ByteFlow.v1.3.2.apk',
+  // Link direct download APK resmi dari GitHub Releases
+  apkUrl:
+    'https://github.com/FhrlRsknaa/ByteFLow/releases/download/v1.3.2/ByteFlow.v1.3.2.apk',
   // Video preview resmi aplikasi ByteFlow
   previewVideoUrl: '/assets/aistudio/byteflow_fb02ca02.mp4',
   subtitle:

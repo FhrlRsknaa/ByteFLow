@@ -1,44 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { Check, Download, Info } from 'lucide-react';
+import { Check, Download } from 'lucide-react';
 import { BYTEFLOW_CONFIG } from './config';
 import { PhonePreview } from './components/PhonePreview';
 
 export default function App() {
-  const [apkReady, setApkReady] = useState<boolean | null>(null);
-  const [showApkNotice, setShowApkNotice] = useState<boolean>(false);
-
-  // Verify whether local APK file exists or external URL is configured
-  useEffect(() => {
-    const url = BYTEFLOW_CONFIG.apkUrl;
-    if (url.startsWith('http://') || url.startsWith('https://')) {
-      setApkReady(true);
-      return;
-    }
-
-    let cancelled = false;
-    fetch(url, { method: 'HEAD' })
-      .then((res) => {
-        if (cancelled) return;
-        const contentType = res.headers.get('content-type') || '';
-        const isBinaryApk = res.ok && !contentType.includes('text/html');
-        setApkReady(isBinaryApk);
-      })
-      .catch(() => {
-        if (!cancelled) setApkReady(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const handleDownloadClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (apkReady === false) {
-      e.preventDefault();
-      setShowApkNotice(true);
-    }
-  };
-
   return (
     <div
       id="top"
@@ -70,7 +34,6 @@ export default function App() {
             <a
               href={BYTEFLOW_CONFIG.apkUrl}
               download={BYTEFLOW_CONFIG.apkFileName}
-              onClick={handleDownloadClick}
               className="liquid-cta inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-white transition-transform duration-150 active:scale-[0.98] whitespace-nowrap shrink-0"
             >
               <Download className="h-3.5 w-3.5" />
@@ -115,7 +78,6 @@ export default function App() {
               <a
                 href={BYTEFLOW_CONFIG.apkUrl}
                 download={BYTEFLOW_CONFIG.apkFileName}
-                onClick={handleDownloadClick}
                 className="liquid-cta inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-2xl px-7 py-3.5 font-display text-sm font-semibold text-white transition-transform duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 sm:text-base"
               >
                 <Download className="h-4.5 w-4.5" />
@@ -125,39 +87,6 @@ export default function App() {
               <p className="text-xs font-medium text-slate-500 sm:text-sm">
                 {BYTEFLOW_CONFIG.pricingNote}
               </p>
-
-              {showApkNotice && (
-                <div
-                  role="status"
-                  className="liquid-glass mt-2 flex max-w-xl items-start gap-3 rounded-2xl border border-slate-200/90 p-4 text-xs leading-relaxed text-slate-700"
-                >
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0066E6]" />
-                  <div className="space-y-1">
-                    <p className="font-semibold text-slate-900">
-                      File APK belum dihubungkan
-                    </p>
-                    <p>
-                      Letakkan file{' '}
-                      <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[11px]">
-                        {BYTEFLOW_CONFIG.apkFileName}
-                      </code>{' '}
-                      di folder{' '}
-                      <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[11px]">
-                        public/
-                      </code>{' '}
-                      atau ubah{' '}
-                      <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[11px]">
-                        apkUrl
-                      </code>{' '}
-                      di{' '}
-                      <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[11px]">
-                        src/config.ts
-                      </code>{' '}
-                      ke link GitHub Releases atau Cloudflare R2 agar langsung mengunduh.
-                    </p>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
 
