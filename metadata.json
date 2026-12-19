@@ -1,6 +1,6 @@
 {
   "name": "ByteFlow",
-  "description": "Download Video Dari Tiktok, Instagram dll Tanpa Watermark",
+  "description": "Download Video Dari TikTok, Instagram, X (Twitter), YouTube, Facebook, Pinterest, Reddit, Dll Tanpa Watermark Tanpa Iklan Di Aplikasi",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

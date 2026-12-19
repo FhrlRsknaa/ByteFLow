@@ -3,19 +3,21 @@
 @layer base {
   :root {
     color-scheme: light;
-    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-sans: "SF Pro Text", -apple-system, BlinkMacSystemFont, "DM Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   }
 
   body {
     font-family: var(--font-sans);
+    letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.022em;
   }
 
   .font-mono {
@@ -46,17 +48,13 @@
   }
 
   .liquid-cta {
-    background: linear-gradient(180deg, #1b88ff 0%, #0066e6 100%);
-    box-shadow:
-      0 1px 0 0 rgba(255, 255, 255, 0.35) inset,
-      0 12px 28px -8px rgba(0, 102, 230, 0.42);
+    background-color: #0071e3;
+    box-shadow: 0 6px 18px -6px rgba(0, 113, 227, 0.42);
   }
 
   .liquid-cta:hover {
-    background: linear-gradient(180deg, #2b92ff 0%, #0070f3 100%);
-    box-shadow:
-      0 1px 0 0 rgba(255, 255, 255, 0.42) inset,
-      0 16px 32px -8px rgba(0, 112, 243, 0.5);
+    background-color: #0077ed;
+    box-shadow: 0 8px 22px -6px rgba(0, 119, 237, 0.48);
   }
 }
 

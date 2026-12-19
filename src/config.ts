@@ -1,100 +1,94 @@
-export interface PlatformDemoItem {
+export interface PreviewImageItem {
   id: string;
-  name: string;
-  sampleUrl: string;
-  mediaTitle: string;
-  format: string;
-  fileSize: string;
-  duration: string;
+  src: string;
+  alt: string;
+  caption: string;
+  aspectClass: string;
+  orientation: 'portrait' | 'wide';
 }
 
 export const BYTEFLOW_CONFIG = {
   appName: 'ByteFlow',
-  version: 'v1.3.2',
-  minAndroid: 'Android 6.0+',
-  apkFileName: 'ByteFlow.v1.3.2.apk',
-  // Link direct download APK resmi dari GitHub Releases
-  apkUrl:
-    'https://github.com/FhrlRsknaa/ByteFLow/releases/download/v1.3.2/ByteFlow.v1.3.2.apk',
-  // Video preview resmi aplikasi ByteFlow
-  previewVideoUrl: '/assets/aistudio/byteflow_fb02ca02.mp4',
+  version: 'v1.9.2',
+  price: 'Rp20.000',
+  whatsappUrl:
+    'https://wa.me/818083639646?text=Hai+Kak,+aku+mau+beli+aplikasi+ByteFlow',
   subtitle:
-    'Download Video Dari Tiktok, Instagram dll Tanpa Watermark',
-  pricingNote: 'Langganan Rp7.000/minggu via QRIS',
+    'Download Video Dari TikTok, Instagram, X (Twitter), YouTube, Facebook, Pinterest, Reddit, Dll Tanpa Watermark Tanpa Iklan Di Aplikasi',
+  pricingNote: 'Beli sekali dipakai selamanya',
   developerCredit: 'Developer By Fahrul',
 } as const;
 
-export const SUPPORTED_PLATFORMS: PlatformDemoItem[] = [
+export const PREVIEW_IMAGES: PreviewImageItem[] = [
   {
-    id: 'tiktok',
-    name: 'TikTok',
-    sampleUrl: 'https://vt.tiktok.com/ZS2x9KmPq/',
-    mediaTitle: 'Cinematic Street Night Lapse (No Watermark)',
-    format: 'MP4 · 1080p 60fps',
-    fileSize: '18.4 MB',
-    duration: '00:28',
+    id: 'saving-header',
+    src: '/assets/aistudio/6_848a3fe0.jpg',
+    alt: 'Header Saving ByteFlow dengan dukungan tampilan Dynamic Island',
+    caption: 'Header Saving & dukungan Dynamic Island',
+    aspectClass: 'aspect-[1267/402]',
+    orientation: 'wide',
   },
   {
-    id: 'instagram',
-    name: 'Instagram',
-    sampleUrl: 'https://www.instagram.com/reel/C8xK2pL/',
-    mediaTitle: 'Minimalist Workspace Reel',
-    format: 'MP4 · 1080p HD',
-    fileSize: '14.2 MB',
-    duration: '00:21',
+    id: 'clipboard',
+    src: '/assets/aistudio/3_a31d60fb.jpg',
+    alt: 'Deteksi otomatis link clipboard TikTok, Instagram, X, dan YouTube di ByteFlow',
+    caption: 'Deteksi link otomatis dari clipboard',
+    aspectClass: 'aspect-[2559/940]',
+    orientation: 'wide',
   },
   {
-    id: 'x',
-    name: 'X',
-    sampleUrl: 'https://x.com/design/status/182940129',
-    mediaTitle: 'Motion Craft Showcase Clip',
-    format: 'MP4 · 1080p',
-    fileSize: '9.8 MB',
-    duration: '00:15',
+    id: 'tabs',
+    src: '/assets/aistudio/2_f79984ef.jpg',
+    alt: 'Navigasi kategori galeri ByteFlow: Foto, Video, Musik, dan Live',
+    caption: 'Kategori tersimpan: Foto, Video, Musik & Live',
+    aspectClass: 'aspect-[1268/448]',
+    orientation: 'wide',
   },
   {
-    id: 'pinterest',
-    name: 'Pinterest',
-    sampleUrl: 'https://pin.it/4mK9xLp2Q',
-    mediaTitle: 'Architecture Concrete Study Video',
-    format: 'MP4 · Original',
-    fileSize: '7.6 MB',
-    duration: '00:12',
+    id: 'feed',
+    src: '/assets/aistudio/4_444593fd.jpg',
+    alt: 'Tampilan utama ByteFlow menampilkan hasil unduhan foto, video, dan audio',
+    caption: 'Tampilan utama unduhan foto, video & audio',
+    aspectClass: 'aspect-[1178/2560]',
+    orientation: 'portrait',
   },
   {
-    id: 'reddit',
-    name: 'Reddit',
-    sampleUrl: 'https://www.reddit.com/r/Android/comments/1e9x/',
-    mediaTitle: 'Material You Transition Demo',
-    format: 'MP4 · 1080p + Audio',
-    fileSize: '11.5 MB',
-    duration: '00:19',
+    id: 'settings',
+    src: '/assets/aistudio/1_f10195c2.jpg',
+    alt: 'Halaman Setelan ByteFlow dengan menu tampilan, unduhan, keamanan, dan penyimpanan',
+    caption: 'Halaman Setelan & kustomisasi lengkap',
+    aspectClass: 'aspect-[1178/2560]',
+    orientation: 'portrait',
   },
   {
-    id: 'facebook',
-    name: 'Facebook',
-    sampleUrl: 'https://fb.watch/t8Kp9Lq2xM/',
-    mediaTitle: 'Travel Documentary Highlights',
-    format: 'MP4 · 1080p HD',
-    fileSize: '24.1 MB',
-    duration: '00:42',
+    id: 'storage',
+    src: '/assets/aistudio/5_a74ea096.jpg',
+    alt: 'Halaman Penyimpanan ByteFlow dengan ekspor ke galeri HP serta backup dan restore lokal',
+    caption: 'Penyimpanan, Backup & Restore Lokal',
+    aspectClass: 'aspect-[1178/2560]',
+    orientation: 'portrait',
   },
   {
-    id: 'youtube',
-    name: 'YouTube',
-    sampleUrl: 'https://youtu.be/dQw4w9WgXcQ',
-    mediaTitle: 'Studio Sound Design Breakdown',
-    format: 'MP4 · 1080p / MP3',
-    fileSize: '36.8 MB',
-    duration: '02:14',
+    id: 'music',
+    src: '/assets/aistudio/7_f154ebe3.jpg',
+    alt: 'Pemutar musik bawaan ByteFlow di tab Saving dengan tombol Putar Semua dan Acak',
+    caption: 'Pemutar Musik Bawaan di tab Saving',
+    aspectClass: 'aspect-[1178/2560]',
+    orientation: 'portrait',
   },
-  {
-    id: 'terabox',
-    name: 'Terabox',
-    sampleUrl: 'https://terabox.com/s/1xKp9LmQ2zR',
-    mediaTitle: 'Design_Assets_Pack_2026.zip',
-    format: 'Direct File Transfer',
-    fileSize: '42.0 MB',
-    duration: 'Direct',
-  },
+];
+
+export const BYTEFLOW_FEATURES: string[] = [
+  'Tampilan Liquid Glass dengan animasi halus 90–120Hz.',
+  'Support 8 Platform: TikTok, Instagram, X (Twitter), YouTube, Facebook, Pinterest, Reddit, dan Terabox.',
+  'Download Kualitas Asli tanpa watermark & tanpa kompresi (YouTube hingga 1080p Full HD).',
+  'Support TikTok Live Photo & Slide yang dikenali sebagai Live Photo asli di Galeri (bisa pilih unduh Live Photo, Foto Biasa, atau Video).',
+  'Kirim via Share & Auto Deteksi Clipboard — cukup bagikan atau salin link, langsung siap diunduh (bisa banyak link sekaligus).',
+  'Galeri Saving Terintegrasi (Foto, Video, Musik, dan Live Photo) dengan penyimpanan otomatis & anti-duplikat.',
+  'Ekstrak Audio dari Video langsung jadi file musik.',
+  'Pemutar Musik Bawaan dengan mode Putar Semua, Acak, Loop, dan dukungan Dynamic Island.',
+  'Kustomisasi Tampilan: Tema Terang, Gelap, & Pitch Black, Wallpaper Chat, Zoom Chat, serta warna bubble kustom & Liquid Glass.',
+  'Backup & Restore Lokal untuk pindah HP tanpa kehilangan riwayat dan media.',
+  'Kunci Biometrik (sidik jari / kunci layar) & Notifikasi Update Otomatis.',
+  'Tanpa iklan di aplikasi.',
 ];
